@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Priya's Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #a8e6cf, #d3d3d3); /* light green + grey */
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      background-color: rgba(200, 200, 200, 0.7);
+    }
+
+    header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      border: 4px solid white;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+    }
+
+    nav {
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    nav button, .next-btn {
+      margin: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border: none;
+      background-color: #388e3c;
+      color: white;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    nav button:hover, .next-btn:hover {
+      background-color: #1b5e20;
+    }
+
+    section {
+      display: none;
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    section.active {
+      display: block;
+      animation: fadeIn 0.8s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      margin: 0.5rem 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(200, 200, 200, 0.6);
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <!-- System/tech picture -->
+    <img src="https://cdn-icons-png.flaticon.com/512/4072/4072169.png" alt="System Picture">
+    <h1>Priya's Portfolio</h1>
+    <p>BCA Student | Department of Computer Applications</p>
+    <p>Aroct Sri Mahalakshmi Women's College, Villapakkam</p>
+    <p>Affiliated to Thiruvalluvar University</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('about')">About Me</button>
+    <button onclick="showSection('education')">Education</button>
+    <button onclick="showSection('skills')">Skills</button>
+    <button onclick="showSection('hobbies')">Hobbies</button>
+    <button onclick="showSection('contact')">Contact</button>
+  </nav>
+
+  <section id="about" class="active">
+    <h2>About Me</h2>
+    <p>Hello! I’m Priya, a BCA student at Aroct Sri Mahalakshmi Women’s College, Villapakkam, affiliated to Thiruvalluvar University. I am passionate about technology, creativity, and continuous learning.</p>
+    <button class="next-btn" onclick="nextSection('education')">Next ➡</button>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <ul>
+      <li><strong>BCA</strong> – Aroct Sri Mahalakshmi Women’s College, Villapakkam (Thiruvalluvar University)</li>
+    </ul>
+    <button class="next-btn" onclick="nextSection('skills')">Next ➡</button>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>Creative Writing & Drawing</li>
+      <li>Problem Solving</li>
+      <li>Communication Skills</li>
+    </ul>
+    <button class="next-btn" onclick="nextSection('hobbies')">Next ➡</button>
+  </section>
+
+  <section id="hobbies">
+    <h2>Hobbies</h2>
+    <ul>
+      <li>Cooking</li>
+      <li>Drawing</li>
+      <li>Writing</li>
+      <li>Music</li>
+      <li>Traveling</li>
+      <li>Design</li>
+    </ul>
+    <button class="next-btn" onclick="nextSection('contact')">Next ➡</button>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:priyamani1389@gmail.com">priyamani1389@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>© 2025 Priya | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function nextSection(id) {
+      showSection(id);
+    }
+  </script>
+</body>
+</html>
